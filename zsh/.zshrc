@@ -14,13 +14,14 @@ source ~/.sh_aliases
 source ~/.sh_functions
 source ~/.sh_lazy_load
 
+### oh-my-zsh plugins pre-reqs (must be set before antigen loads them)
+export ZSH_CACHE_DIR=~/.zsh/cache
+mkdir -p $ZSH_CACHE_DIR
+
 ### Antigen
 source $DOTFILES_PATH/antigen/antigen.zsh
 antigen init ~/.antigenrc
 
-### oh-my-zsh plugins pre-reqs
-export ZSH_CACHE_DIR=~/.zsh/cache
-mkdir -p $ZSH_CACHE_DIR
 autoload -Uz compinit
 compinit
 

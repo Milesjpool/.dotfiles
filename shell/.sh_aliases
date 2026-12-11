@@ -7,14 +7,15 @@ alias code='[ -d $CODE_PATH ] ||  mkdir -p $CODE_PATH; cd $CODE_PATH'
 alias gode="cd $GOPATH"
 
 if [ -d $CODE_PATH ]; then
-  for proj_path in $CODE_PATH/*/; do
+  # find, not a glob: an empty glob is a fatal error in zsh and stops this file.
+  for proj_path in $(find "$CODE_PATH" -mindepth 1 -maxdepth 1 -type d ! -name '.*'); do
     proj="$(basename "$proj_path")";
     alias "code/$proj"="cd $CODE_PATH/$proj";
     alias "vscode/$proj"="vscode $CODE_PATH/$proj";
   done
 fi
 
-alias dotfiles='pushd ~/.dotfiles'
+alias dotfiles='pushd $DOTFILES_PATH'
 
 # Listing
 

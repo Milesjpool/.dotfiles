@@ -8,9 +8,11 @@ export CODE_PATH="${CODE_PATH:=$HOME/Documents/Code}"
 export DOTFILES_PATH="${DOTFILES_PATH:=$CODE_PATH/.dotfiles}"
 
 export GOPATH=$CODE_PATH/go-workspace
-export GOROOT=/usr/local/opt/go/libexec
 export PATH=$PATH:$GOPATH/bin
-export PATH=$PATH:$GOROOT/bin
+if [ -d /usr/local/opt/go/libexec ]; then
+  export GOROOT=/usr/local/opt/go/libexec
+  export PATH=$PATH:$GOROOT/bin
+fi
 export PATH=$PATH:$HOME/.local/bin
 
 export BREW_PATH="/opt/homebrew/bin/brew"
